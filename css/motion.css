@@ -1,0 +1,174 @@
+/* 3D + motion layer for the trial version. Loaded after style.css; remove this file and motion.js to go back. */
+
+html,main{overflow-x:clip}
+/* ---------- hero: portrait with real depth ---------- */
+.hero-visual{perspective:1100px;--px:0;--py:0}
+.hero-visual .glow{inset:4% -4% 6%;transform:translate3d(calc(var(--px)*-14px),calc(var(--py)*-10px),0)}
+.rings{position:absolute;left:50%;top:46%;width:min(118%,660px);aspect-ratio:1;translate:-50% -50%;transform:translate3d(calc(var(--px)*-20px),calc(var(--py)*-14px),0);overflow:visible}
+.rings circle{fill:none;stroke:rgba(47,224,242,.2);stroke-width:1}
+.rings .run{stroke:url(#ringg);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:190 1700;animation:run 9s linear infinite}
+.rings .run.b{animation-duration:13s;animation-direction:reverse}
+@keyframes run{to{stroke-dashoffset:-1890}}
+.me{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:1086/1448;translate:-50% 0;transform-origin:50% 100%;
+  transform:translate3d(calc(var(--px)*12px),calc(var(--py)*7px),0) rotateY(calc(var(--px)*7deg)) rotateX(calc(var(--py)*-4deg));
+  -webkit-mask:linear-gradient(#000 66%,transparent 96%);mask:linear-gradient(#000 66%,transparent 96%)}
+.me img{width:100%;height:100%;object-fit:contain}
+/* the portrait sits in the middle of the ring: cards are layered in front of or behind it by z-index */
+.me{z-index:500;pointer-events:none;height:106%;bottom:-2%}
+.orbit{display:contents}
+.oc{position:absolute;left:0;top:0;width:var(--w);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;border:2px solid #22303c;opacity:0;touch-action:pan-y;cursor:grab;will-change:transform;box-shadow:0 22px 44px rgba(0,0,0,.55);transition:border-color .25s,box-shadow .25s}
+.oc img,.oc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.oc video{opacity:0;transition:opacity .6s}
+.oc.live video{opacity:1}
+.oc::before{content:"";position:absolute;inset:0;z-index:2;background:#05080c;opacity:var(--k,0)}
+.oc::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 34%)}
+.oc.front{border-color:rgba(47,224,242,.6);box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 34px rgba(47,224,242,.2)}
+.oc:hover,.oc:focus-visible{border-color:var(--cy)}
+.dragging,.dragging .oc{cursor:grabbing}
+.hero-visual{margin-bottom:34px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;isolation:isolate}
+.idcard{position:absolute;left:0;right:0;bottom:-56px;display:grid;text-align:center;z-index:1001;pointer-events:none}
+.idcard b{font:900 24px/1.2 Archivo,Alexandria,sans-serif}
+.idcard span{color:var(--soft);font-size:15px}
+
+/* ---------- one shot, six layers ---------- */
+.xray{position:relative;border-top:1px solid var(--line);background:radial-gradient(60% 50vh at 65% 40vh,rgba(47,107,255,.12),transparent)}
+.xr-stick{height:min(100svh,820px);overflow:hidden;padding:56px var(--pad);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px 40px;max-width:1440px;margin:0 auto}
+.xr-copy{align-self:center;z-index:2}
+.xr-copy h2{font-size:clamp(38px,4.8vw,68px);font-weight:900}
+.xr-copy p{color:var(--soft);font-size:18px;margin-top:18px;max-width:380px}
+.xr-now{display:flex;align-items:baseline;gap:14px;margin-top:34px;min-height:44px;font:900 30px Archivo,Alexandria,sans-serif;color:var(--cy);transition:opacity .25s}
+.xr-now i{font:700 15px Inter,Cairo,sans-serif;color:var(--mute);white-space:nowrap}
+.xr-view{position:relative;perspective:1500px;display:grid;place-items:center}
+.xr-stack{position:relative;height:min(100%,560px);aspect-ratio:9/16;transform-style:preserve-3d;will-change:transform}
+.xl{position:absolute;inset:0;border-radius:18px;will-change:transform;transition:opacity .3s}
+.xl img{width:100%;height:100%;border-radius:18px}
+.xl::before{content:"";position:absolute;inset:0;border-radius:18px;border:1.5px solid rgba(140,220,235,.55);background:rgba(47,224,242,.035);opacity:var(--e,0);transition:border-color .25s,box-shadow .25s}
+.xl.on::before{border-color:var(--cy);box-shadow:0 0 34px rgba(47,224,242,.45),inset 0 0 40px rgba(47,224,242,.12)}
+.xl.dim{opacity:.6}
+.xl.grade{background:radial-gradient(75% 65% at 50% 46%,transparent 55%,rgba(6,10,14,.5)),linear-gradient(160deg,rgba(255,200,120,.07),rgba(47,107,255,.09))}
+.xl.vid{background:#000;overflow:hidden;opacity:0;transition:none;box-shadow:0 0 0 5px #151c24,0 0 90px rgba(47,224,242,.28)}
+.xl.vid video{width:100%;height:100%;object-fit:cover}
+
+@media(max-width:760px){
+  .xr-stick{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:min(92svh,720px);padding:48px var(--pad) 40px;gap:8px}
+  .xr-copy{display:grid;grid-template-columns:minmax(0,1fr)}
+  .xr-copy .lbl{margin-bottom:6px}
+  .xr-copy h2{font-size:34px}
+  .xr-copy p{font-size:15px;margin-top:6px}
+  .xr-now{margin-top:8px;min-height:30px;font-size:20px}
+  .xr-stack{height:min(92%,430px)}
+}
+/* phone in landscape or a very short window */
+@media(max-height:560px){.xr-copy p{display:none}}
+
+/* ---------- reel cards: tilt + light ---------- */
+.reel{transform:perspective(820px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .2s}
+.reel:hover{transform:perspective(820px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+.reel.tilting{transition:transform .08s linear,border-color .2s,box-shadow .2s;box-shadow:0 26px 50px rgba(0,0,0,.6),0 0 40px rgba(47,224,242,.18)}
+.reel::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--g,0);transition:opacity .3s;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(190,245,255,.42),rgba(47,224,242,.1) 32%,transparent 58%)}
+
+/* ---------- words and numbers ---------- */
+.w{display:inline-block;opacity:0;translate:0 .4em;filter:blur(10px);transition:opacity .55s,translate .7s cubic-bezier(.2,.8,.2,1),filter .55s;transition-delay:calc(var(--i)*70ms)}
+.said .w{opacity:1;translate:0 0;filter:none}
+h1 u::after,h2 u::after{transform-origin:0 50%}
+.split u::after{scale:0 1;transition:scale .6s cubic-bezier(.2,.8,.2,1) .55s}
+.split.said u::after{scale:1 1}
+.stats b,.proof b{font-variant-numeric:tabular-nums}
+
+/* ---------- scroll line + opening sweep ---------- */
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--bl),var(--cy));transform-origin:0 50%;transform:scaleX(var(--read,0))}
+.sweep{position:fixed;top:0;bottom:0;left:0;width:2px;z-index:90;pointer-events:none;background:var(--cy);box-shadow:0 0 24px 2px var(--cy);animation:sweep 1.5s cubic-bezier(.6,0,.2,1) forwards}
+.sweep::before{content:"";position:absolute;top:0;left:-8px;width:18px;height:16px;background:var(--cy);clip-path:polygon(0 0,100% 0,100% 50%,50% 100%,0 50%)}
+@keyframes sweep{0%{transform:translateX(-10px)}88%{opacity:1}100%{transform:translateX(100vw);opacity:0}}
+
+/* ---------- flight through the reels ---------- */
+.fly{position:relative;background:var(--bg)}
+.fly-stick{position:relative;height:min(100svh,900px);overflow:hidden;perspective:900px;background:radial-gradient(42% 46% at 50% 50%,rgba(47,107,255,.34),rgba(47,224,242,.07) 62%,transparent)}
+.fly-world{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.fc{position:absolute;width:var(--w);aspect-ratio:9/16;margin:calc(var(--w)*-.889) 0 0 calc(var(--w)*-.5);border-radius:18px;overflow:hidden;background:#000;border:2px solid #2a3b49;box-shadow:0 0 60px rgba(47,107,255,.28);transition:border-color .25s}
+.fc img,.fc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc video{opacity:0;transition:opacity .5s}
+.fc.live video{opacity:1}
+.fc:hover{border-color:var(--cy)}
+.fly-stick::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(6,8,11,.9) 62%);pointer-events:none}
+.fly-name{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,90px);z-index:2;display:grid;text-align:center;pointer-events:none;padding:0 var(--pad)}
+.fly-name div{grid-area:1/1;align-self:end;font:900 clamp(38px,6.6vw,96px)/1 Archivo,Alexandria,sans-serif;letter-spacing:-.025em;opacity:0;translate:0 .45em;filter:blur(8px);transition:opacity .45s,translate .6s cubic-bezier(.2,.8,.2,1),filter .45s}
+.fly-name .on{opacity:1;translate:0 0;filter:none}
+.fly-name small{display:block;margin-top:.7em;font:700 17px Inter,Cairo,sans-serif;letter-spacing:0;color:var(--cy)}
+@media(max-width:700px){.fly-stick{height:min(86svh,680px)}.fly-name{bottom:48px}}
+
+/* ---------- showreel: phone turns to face you, its light spills on the page ---------- */
+.sr-stage{position:relative;perspective:1300px;width:100%;max-width:380px;margin:0 auto}
+.sr-stage .sr-phone{transform:rotateX(calc(var(--s,0)*16deg)) rotateY(calc(var(--s,0)*-34deg*var(--dir,1))) scale(calc(1 - var(--s,0)*.14));will-change:transform}
+.ambi{position:absolute;left:-55%;top:-22%;width:210%;height:144%;opacity:.5;pointer-events:none;-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent)}
+.sr-copy{position:relative;z-index:1}
+.reelband{overflow:clip}
+.sr-list li{padding:0;position:relative}
+.sr-list button{display:flex;gap:16px;width:100%;min-height:46px;padding:11px 0;text-align:start;transition:color .25s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.sr-list li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--bl),var(--cy));transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.sr-list button:hover,.sr-list .on button{color:var(--ink);padding-inline-start:10px}
+
+/* ---------- steps fill one after the other, like clips on a timeline ---------- */
+.steps li{overflow:hidden;transition:border-color .4s,background .4s}
+.steps li:not(:last-child)::after{display:none}
+.steps li::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--bl),var(--cy));transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.steps b{transition:background .4s,color .4s,scale .5s cubic-bezier(.2,.8,.2,1)}
+.steps li.lit{border-color:rgba(47,224,242,.4);background:var(--card2)}
+.steps li.lit b{background:var(--cy);color:var(--cyInk);scale:1.06}
+
+/* ---------- light that follows the pointer ---------- */
+.spot{background-image:radial-gradient(340px circle at var(--mx,50%) var(--my,-60%),rgba(47,224,242,.13),transparent 70%)}
+.plan.best.spot{background-image:radial-gradient(340px circle at var(--mx,50%) var(--my,-60%),rgba(47,224,242,.2),transparent 70%),linear-gradient(180deg,rgba(47,107,255,.16),transparent 60%)}
+.plan{transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+@media(hover:hover){.plan:hover{transform:translateY(-6px);border-color:rgba(47,224,242,.5)}}
+.btn{transition:transform .15s,box-shadow .2s,border-color .2s,translate .35s cubic-bezier(.2,.8,.2,1)}
+/* on any reel the mouse turns into a grabbing hand */
+[data-open]{cursor:grab}
+[data-open]:active{cursor:grabbing}
+
+/* ---------- closing: the other ten reels orbit an empty phone ---------- */
+.ring2{position:relative;height:clamp(440px,48vw,600px);max-width:860px;margin:40px auto 34px;isolation:isolate;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;text-align:left}
+.yours{position:absolute;left:50%;top:2%;z-index:500;height:82%;aspect-ratio:9/16;translate:-50% 0;border-radius:32px;border:6px solid #18212b;background:radial-gradient(100% 60% at 50% 32%,#0f5562,#060b10 78%);box-shadow:0 0 0 2px rgba(47,224,242,.75),0 0 90px rgba(47,224,242,.4);display:flex;flex-direction:column;align-items:center;gap:16px;padding:clamp(30px,4.6vw,56px) 14px 0;text-align:center}
+.yours b{font:900 clamp(22px,2.6vw,32px)/1.05 Archivo,Alexandria,sans-serif}
+.yours i{width:58px;height:58px;border-radius:50%;background:var(--cy);color:var(--cyInk);display:grid;place-items:center;font:900 34px/1 Archivo,Alexandria,sans-serif;transition:scale .4s cubic-bezier(.2,.8,.2,1)}
+.yours:hover i{scale:1.15}
+@media(max-width:700px){.ring2{margin-left:calc(var(--pad)*-.5);margin-right:calc(var(--pad)*-.5)}}
+
+@media(max-width:900px){
+  .hero{padding-top:10px;gap:40px}
+  .hero-visual{order:-1;height:min(46svh,430px);margin-bottom:26px}
+  .idcard{bottom:-48px}.idcard b{font-size:20px}.idcard span{font-size:14px}
+  .pill{margin-bottom:18px}
+}
+
+/* ---------- client messages ---------- */
+.quotes{grid-template-columns:1fr 1fr}
+.quote{background-color:var(--card);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.quote blockquote{font:500 18px/1.7 Inter,Cairo,sans-serif}
+.quote figcaption{border-top:1px solid var(--line);padding-top:20px;gap:14px}
+.quote figcaption img{width:60px;height:60px;object-position:50% 50%;border:2px solid var(--cy)}
+.quote figcaption b{font:800 18px Archivo,Alexandria,sans-serif}
+.quote em{font-style:normal}
+@media(hover:hover){.quote:hover{transform:translateY(-6px);border-color:rgba(47,224,242,.5)}}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* ---------- language ---------- */
+.langbtn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:700 15px Inter,Cairo,sans-serif;white-space:nowrap}
+.langbtn:hover{border-color:var(--cy);color:var(--cy)}
+[dir=rtl]{--dir:-1}
+.hero-visual,.ring2,.fly,.xr-view,.lb{direction:ltr}
+[dir=rtl] :is(.idcard,.yours,.fly-name,.lb-info,.oc,.fc){direction:rtl}
+[dir=rtl] :is(h1,h2,h3,.fly-name div,.proof b){letter-spacing:0;line-height:1.28}
+[dir=rtl] .hero h1{font-size:clamp(36px,4.4vw,66px);line-height:1.42}
+[dir=rtl] :is(h1,h2) u::after{bottom:-.16em}
+[dir=rtl] :is(h1,h2,h3,.fly-name div,.idcard b,.brand,.btn,.proof b,.lbl,.badge,.quote b,.xr-now){word-spacing:.16em}
+[dir=rtl] .nav::after,[dir=rtl] .sr-list li::after,[dir=rtl] .steps li::before,[dir=rtl] h1 u::after,[dir=rtl] h2 u::after{transform-origin:100% 50%}
+[dir=rtl] :is(.stats b,.cat .num){direction:ltr;text-align:right}
+.tabs button sup{margin-left:0;margin-inline-start:7px}
+[dir=rtl] .xr-copy h2{line-height:1.3}
+@media(max-width:480px){.brand{font-size:17px}.nav{gap:12px}}
+
+@media(prefers-reduced-motion:reduce){
+  .fly{display:none}
+  .w{opacity:1;translate:none;filter:none}
+}
